@@ -196,3 +196,15 @@ button:disabled {
   color: #4b5563;
   font-size: 0.95rem;
 }
+
+/* Laboratorul 5: al doilea câmp al panoului de statistici.
+   Se adaugă la finalul fișierului src/App.css. */
+
+.panou input[type="text"] {
+  width: 150px;
+}
+
+.panou label {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+}

@@ -1,9 +1,8 @@
-const API_URL = 'http://localhost:3001'
+// Exercițiul 3b: s-a schimbat o singură linie, prima.
+const API_URL = 'http://localhost:3000/api'
 
-export async function getDestinatii(pagina) {
-  const response = await fetch(
-    `${API_URL}/destinatii?_page=${pagina}&_per_page=20`,
-  )
+export async function getDestinatii() {
+  const response = await fetch(`${API_URL}/destinatii`)
 
   if (!response.ok) {
     throw new Error(`Serverul a răspuns cu ${response.status}`)

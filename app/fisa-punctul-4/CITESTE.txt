@@ -1,0 +1,28 @@
+Punctul 4 al fisei cere sa masori intai cu filtrul LIPIT in textul interogarii,
+apoi cu semnul intrebarii.
+
+1. Salveaza varianta corecta si pune-o pe cea lipita:
+     Copy-Item server\rute\jurnal.js server\rute\jurnal.corect.js
+     Copy-Item fisa-punctul-4\jurnal-lipit.js server\rute\jurnal.js
+
+2. Reincarca pagina de cateva ori si apasa un buton, ca sa ai ce numara in
+   jurnal. Apoi cere raportul cu trei valori pentru ?metoda=, una dintre ele
+   nefiind o metoda HTTP:
+
+     http://localhost:3000/api/jurnal/raport?metoda=GET
+     http://localhost:3000/api/jurnal/raport?metoda=BANANA
+     http://localhost:3000/api/jurnal/raport?metoda=' OR 1=1 --
+
+   Ultima se scrie in bara browserului asa cum e; browserul o codifica singur.
+
+   Ce se intampla cu a treia: apostroful inchide sirul, OR 1=1 face conditia
+   mereu adevarata, iar -- comenteaza restul randului, inclusiv GROUP BY. Vine
+   inapoi un singur rand, in care numarul de cereri este totalul din jurnal,
+   nu doar cele cu metoda GET. Filtrul a fost ocolit.
+
+3. Pune la loc varianta corecta si repeta aceleasi trei:
+     Copy-Item server\rute\jurnal.corect.js server\rute\jurnal.js -Force
+     Remove-Item server\rute\jurnal.corect.js
+
+   Acum a treia intoarce un tablou gol: valoarea e tratata ca un nume de
+   metoda, nu ca text de interogare.
